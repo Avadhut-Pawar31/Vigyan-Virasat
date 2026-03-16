@@ -1,0 +1,592 @@
+/* css/alchemy.css — Ancient Metallurgy Lab */
+
+.alchemy-section {
+  background: linear-gradient(180deg, var(--stone-900) 0%, var(--ink-900) 50%, #0a0610 100%);
+  color: var(--parch-100);
+  min-height: calc(100vh - 60px);
+  padding: var(--space-12) 0 var(--space-20);
+  overflow: hidden;
+  position: relative;
+}
+
+.alchemy-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, rgba(196,122,16,0.07) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.alchemy-section::after {
+  content: '';
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(196,122,16,0.09);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.alchemy-header {
+  text-align: center;
+  margin-bottom: var(--space-10);
+  position: relative;
+  z-index: 1;
+}
+
+.alchemy-title {
+  font-family: var(--font-display);
+  font-size: 3.2rem;
+  color: var(--gold-200);
+  text-shadow: 0 0 30px rgba(196,122,16,0.30);
+  margin-bottom: var(--space-3);
+}
+
+/* ── Ore Shelf (full-width) ── */
+.ore-shelf-panel {
+  background: rgba(253,245,220,0.03);
+  border: 1px solid rgba(196,122,16,0.18);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  backdrop-filter: blur(10px);
+  margin-bottom: var(--space-6);
+  position: relative;
+  z-index: 1;
+}
+
+.ore-shelf-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.shelf-title {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--gold-200);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+  margin: 0;
+}
+
+.shelf-hint {
+  font-size: var(--text-xs);
+  color: rgba(218,196,144,0.45);
+}
+
+/* 6-column ore grid */
+.ore-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-3);
+}
+
+@media (max-width: 900px) {
+  .ore-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 560px) {
+  .ore-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.ore-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius);
+  background: rgba(0,0,0,0.22);
+  border: 1px solid rgba(196,122,16,0.12);
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  font-family: inherit;
+}
+
+.ore-card:hover:not(.disabled) {
+  background: rgba(196,122,16,0.12);
+  border-color: rgba(196,122,16,0.45);
+  transform: translateY(-2px);
+}
+
+.ore-card.selected {
+  background: rgba(196,122,16,0.18);
+  border-color: var(--gold-400);
+  box-shadow: 0 0 12px rgba(196,122,16,0.20);
+}
+
+.ore-card.disabled {
+  opacity: 0.30;
+  cursor: not-allowed;
+}
+
+.ore-symbol-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #fff;
+  font-family: var(--font-mono);
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+  flex-shrink: 0;
+}
+
+.ore-card-name {
+  font-size: 0.68rem;
+  color: var(--parch-200);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.ore-selected-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-400);
+  box-shadow: 0 0 6px var(--gold-400);
+}
+
+/* ── Lab row: crucible + results ── */
+.lab-row {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: var(--space-6);
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 860px) {
+  .lab-row { grid-template-columns: 1fr; }
+}
+
+/* ── Crucible Area ── */
+.cauldron-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.crucible-load-area {
+  width: 100%;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid rgba(196,122,16,0.18);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  min-height: 80px;
+}
+
+.crucible-load-label {
+  font-size: var(--text-xs);
+  color: rgba(218,196,144,0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-3);
+}
+
+.crucible-ores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-height: 36px;
+  align-items: center;
+}
+
+.crucible-empty-hint {
+  font-size: var(--text-sm);
+  color: rgba(218,196,144,0.28);
+  font-style: italic;
+}
+
+.crucible-ore-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid;
+  border-radius: var(--radius-full);
+  padding: 4px 10px 4px 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.crucible-ore-chip:hover { opacity: 0.7; }
+
+.chip-symbol {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: #fff;
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+}
+
+.chip-name { font-size: 0.72rem; color: var(--parch-200); }
+.chip-remove { font-size: 0.8rem; color: rgba(218,196,144,0.40); margin-left: 2px; }
+
+/* Crucible visual */
+.cauldron-container {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cauldron-icon {
+  font-size: 7rem;
+  z-index: 2;
+  text-shadow: 0 8px 20px rgba(0,0,0,0.8);
+  animation: floatCauldron 4s ease-in-out infinite;
+}
+
+@keyframes floatCauldron {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.glow-effect {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold-400) 0%, transparent 70%);
+  opacity: 0.12;
+  filter: blur(18px);
+  z-index: 1;
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.glow-effect.active {
+  opacity: 0.80;
+  transform: translate(-50%, -50%) scale(1.6);
+  background: radial-gradient(circle, var(--gold-300) 0%, var(--terra-400) 40%, transparent 70%);
+  animation: pulseGlow 1.5s infinite alternate;
+}
+
+@keyframes pulseGlow {
+  0%   { filter: blur(18px); opacity: 0.60; }
+  100% { filter: blur(28px); opacity: 0.95; }
+}
+
+/* Smelting steps */
+.smelt-steps {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.smelt-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  opacity: 0.25;
+  transition: opacity 0.4s;
+}
+
+.smelt-step.active { opacity: 1; }
+
+.step-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--stone-500);
+  flex-shrink: 0;
+  transition: background 0.4s;
+}
+
+.smelt-step.active .step-dot { background: var(--gold-400); box-shadow: 0 0 6px var(--gold-400); }
+
+.step-text { font-size: var(--text-xs); color: var(--parch-200); }
+
+/* Buttons */
+.crucible-btns {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.brew-btn {
+  background: linear-gradient(135deg, var(--terra-600), var(--terra-800));
+  color: var(--parch-100);
+  border: 1px solid rgba(196,122,16,0.30);
+  padding: 11px 28px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 14px rgba(140,48,16,0.35);
+}
+
+.brew-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(140,48,16,0.55);
+  background: linear-gradient(135deg, var(--terra-500), var(--terra-700));
+}
+
+.brew-btn:disabled { background: #2a2018; color: #5a4a38; cursor: not-allowed; box-shadow: none; border-color: transparent; }
+
+.reset-btn {
+  background: rgba(253,245,220,0.06);
+  color: rgba(218,196,144,0.60);
+  border: 1px solid rgba(196,122,16,0.18);
+  padding: 11px 20px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.reset-btn:hover { background: rgba(253,245,220,0.12); color: var(--parch-200); }
+
+.crucible-tip {
+  font-size: var(--text-xs);
+  color: rgba(218,196,144,0.35);
+  text-align: center;
+}
+
+/* ── Results Panel ── */
+.recipe-results {
+  background: rgba(253,245,220,0.03);
+  border: 1px solid rgba(196,122,16,0.18);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  backdrop-filter: blur(10px);
+  min-height: 420px;
+}
+
+.no-results-msg {
+  text-align: center;
+  padding: var(--space-6) var(--space-2);
+  color: var(--stone-400);
+}
+
+.no-results-msg > span { font-size: 2.8rem; display: block; margin-bottom: var(--space-4); opacity: 0.45; }
+.no-results-msg > p { font-size: var(--text-sm); line-height: 1.65; }
+
+.hint-recipes {
+  margin-top: var(--space-6);
+  background: rgba(0,0,0,0.20);
+  border: 1px solid rgba(196,122,16,0.14);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  text-align: left;
+}
+
+.hint-title { font-size: var(--text-xs); color: var(--gold-300); font-weight: 700; margin-bottom: var(--space-3); text-transform: uppercase; letter-spacing: 0.1em; }
+
+.hint-recipes ul { list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
+.hint-recipes li { font-size: var(--text-sm); color: rgba(218,196,144,0.55); font-family: var(--font-mono); }
+.hint-recipes li::before { content: '→ '; color: var(--terra-400); }
+
+.alloy-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  animation: slideIn 0.5s ease-out both;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.alloy-result-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid rgba(196,122,16,0.18);
+}
+
+.alloy-emoji {
+  font-size: 3.2rem;
+  background: rgba(196,122,16,0.10);
+  width: 68px; height: 68px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(196,122,16,0.25);
+  flex-shrink: 0;
+}
+
+.alloy-name {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--gold-200);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.alloy-era { font-size: var(--text-xs); color: rgba(218,196,144,0.50); }
+
+.alloy-formula {
+  background: rgba(0,0,0,0.30);
+  border: 1px solid rgba(196,122,16,0.20);
+  border-radius: var(--radius);
+  padding: var(--space-3) var(--space-4);
+}
+
+.formula-label {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--gold-300);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-2);
+}
+
+.formula-code {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--parch-100);
+  display: block;
+  line-height: 1.5;
+}
+
+.alloy-desc {
+  font-size: var(--text-sm);
+  color: rgba(237,224,204,0.70);
+  line-height: 1.72;
+  font-weight: 300;
+}
+
+.alloy-reaction-box {
+  background: rgba(140,48,16,0.10);
+  border: 1px solid rgba(168,64,32,0.25);
+  border-radius: var(--radius);
+  padding: var(--space-3) var(--space-4);
+}
+
+.reaction-label {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--terra-300);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-2);
+}
+
+.reaction-text {
+  font-size: var(--text-sm);
+  color: rgba(237,224,204,0.65);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+.alloy-properties {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.props-label {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--gold-300);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-2);
+}
+
+.props-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.prop-chip {
+  background: rgba(196,122,16,0.12);
+  border: 1px solid rgba(196,122,16,0.25);
+  color: var(--parch-200);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+}
+
+.alloy-significance {
+  background: rgba(253,245,220,0.04);
+  border-left: 3px solid var(--gold-500);
+  padding: var(--space-3) var(--space-4);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.sig-label {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--gold-300);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-2);
+}
+
+.sig-text {
+  font-size: var(--text-sm);
+  color: rgba(237,224,204,0.65);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+.alloy-ingredients {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ing-label {
+  display: block;
+  font-size: var(--text-xs);
+  color: rgba(218,196,144,0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-2);
+}
+
+.ing-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.ing-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid;
+  border-radius: var(--radius-full);
+  padding: 4px 10px 4px 4px;
+  font-size: 0.72rem;
+  color: var(--parch-200);
+}
+
+.ing-sym {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.58rem;
+  font-weight: 800;
+  color: #fff;
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}

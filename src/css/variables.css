@@ -1,0 +1,128 @@
+/* ============================================================
+   css/variables.css — Historical / Ancient India Design Tokens
+   ============================================================ */
+
+:root {
+  /* ── Parchment & Paper Tones ── */
+  --parch-50:  #fdf8f0;
+  --parch-100: #f7edd8;
+  --parch-200: #eedcb8;
+  --parch-300: #e0c490;
+  --parch-400: #cda96a;
+  --parch-500: #b8904a;
+
+  /* ── Aged Gold / Ochre ── */
+  --gold-900: #3d1f00;
+  --gold-800: #6b3800;
+  --gold-700: #8c4e00;
+  --gold-600: #a86200;
+  --gold-500: #c47a10;
+  --gold-400: #d9921a;
+  --gold-300: #e8aa40;
+  --gold-200: #f2c870;
+  --gold-100: #fae4a8;
+  --gold-50:  #fdf5dc;
+
+  /* ── Terracotta / Burnt Sienna ── */
+  --terra-900: #2a0a00;
+  --terra-800: #4a1400;
+  --terra-700: #6e2000;
+  --terra-600: #8c3010;
+  --terra-500: #a84020;
+  --terra-400: #c05030;
+  --terra-300: #d47060;
+  --terra-200: #e8a898;
+  --terra-100: #f5d8d0;
+  --terra-50:  #fdf0ec;
+
+  /* ── Deep Indigo / Ink ── */
+  --ink-900: #0a0814;
+  --ink-800: #14102a;
+  --ink-700: #1e1840;
+  --ink-600: #2c2458;
+  --ink-500: #3c3270;
+  --ink-400: #5a4e90;
+  --ink-300: #8070b0;
+  --ink-200: #b0a0d0;
+  --ink-100: #dcd8ee;
+  --ink-50:  #f2f0f8;
+
+  /* ── Stone / Sandstone ── */
+  --stone-900: #1a1410;
+  --stone-800: #2e2418;
+  --stone-700: #443828;
+  --stone-600: #5c4e38;
+  --stone-500: #786450;
+  --stone-400: #9a8468;
+  --stone-300: #bca890;
+  --stone-200: #d8c8b0;
+  --stone-100: #ede0cc;
+  --stone-50:  #f8f2e8;
+
+  /* ── Saffron / Vermillion ── */
+  --saffron-700: #8c3800;
+  --saffron-600: #b04800;
+  --saffron-500: #cc5800;
+  --saffron-400: #e06818;
+  --saffron-300: #f08840;
+  --saffron-200: #f8b880;
+  --saffron-100: #fde0c0;
+
+  /* ── Semantic Aliases ── */
+  --color-bg:           var(--parch-50);
+  --color-surface:      var(--parch-100);
+  --color-border:       rgba(180, 140, 80, 0.20);
+  --color-border-mid:   rgba(180, 140, 80, 0.38);
+  --color-primary:      var(--terra-600);
+  --color-primary-dark: var(--terra-700);
+  --color-accent:       var(--gold-500);
+  --color-text:         var(--stone-900);
+  --color-text-mid:     var(--stone-600);
+  --color-text-light:   var(--stone-400);
+
+  /* ── Typography ── */
+  --font-display:       'Cinzel', 'Playfair Display', Georgia, serif;
+  --font-display-deco:  'Cinzel Decorative', 'Cinzel', Georgia, serif;
+  --font-sanskrit:      'Tiro Devanagari Sanskrit', Georgia, serif;
+  --font-body:          'Nunito', 'Segoe UI', Arial, sans-serif;
+  --font-mono:          'JetBrains Mono', 'Courier New', monospace;
+
+  --text-xs:   0.72rem;
+  --text-sm:   0.85rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  1.875rem;
+  --text-4xl:  2.25rem;
+  --text-5xl:  3rem;
+
+  /* ── Spacing ── */
+  --space-1: 4px;   --space-2: 8px;   --space-3: 12px;  --space-4: 16px;
+  --space-5: 20px;  --space-6: 24px;  --space-8: 32px;  --space-10: 40px;
+  --space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px;
+
+  /* ── Border Radius ── */
+  --radius-sm:   6px;
+  --radius:      14px;
+  --radius-lg:   20px;
+  --radius-xl:   28px;
+  --radius-full: 9999px;
+
+  /* ── Shadows (warm, parchment-toned) ── */
+  --shadow-sm:  0 2px 8px  rgba(80, 50, 10, 0.10);
+  --shadow:     0 6px 24px rgba(80, 50, 10, 0.14);
+  --shadow-md:  0 12px 36px rgba(80, 50, 10, 0.18);
+  --shadow-lg:  0 20px 56px rgba(80, 50, 10, 0.24);
+  --shadow-xl:  0 32px 80px rgba(80, 50, 10, 0.30);
+
+  /* ── Transitions ── */
+  --ease:            cubic-bezier(0.4, 0, 0.2, 1);
+  --transition:      0.3s var(--ease);
+  --transition-slow: 0.5s var(--ease);
+
+  /* ── Layout ── */
+  --nav-height:    72px;
+  --container-max: 1240px;
+  --container-pad: 28px;
+}
